@@ -12,12 +12,14 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 1
 fi
 
+skip_list=("goja" "jint-cli" "quickjs-emscripten-cli" "paserati" "goant" "cyjs" "ekuma")
+
 is_windows=false
 case "$(uname -s)" in
+  # Stripping Ant invalidates its macOS code signature.
+  Darwin) skip_list+=("ant") ;;
   *MINGW*|*MSYS*|*CYGWIN*) is_windows=true ;;
 esac
-
-skip_list=("goja" "jint-cli" "quickjs-emscripten-cli" "paserati" "goant" "cyjs" "ekuma")
 
 jq -c '.[]' "$json_file" | while IFS= read -r item; do
   name=$(echo "$item" | jq -r '.bin // .name')

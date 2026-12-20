@@ -80,7 +80,7 @@ runs:
           https://raw.githubusercontent.com/easy-install/easy-install/main/dist-manifest/bare.json
           https://github.com/ahaoboy/rhino-cli
           https://github.com/lucid-softworks/lumen/releases/tag/nightly
-          https://github.com/theMackabu/ant
+          https://github.com/theMackabu/ant --name ant
           https://github.com/ahaoboy/es5
           https://github.com/ahaoboy/es6
           https://github.com/robomotionio/goant

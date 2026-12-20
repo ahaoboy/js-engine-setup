@@ -30,6 +30,9 @@ jobs:
       - name: test
         run: |
           ls -l ~/.ei
+      - name: Check that ant runs JavaScript
+        run: |
+          test "$(ant -e 'console.log(1 + 1)' | tr -d '\r')" = "2"
       - name: Run basic cyjs test
         run: |
           python -m cyjs -e "console.log('Hello');"
